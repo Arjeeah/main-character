@@ -5,7 +5,7 @@ import { checkSvg, people } from './help.ts'
 import { cleanConfig, drawAll, drawHero, types } from '../src/index.ts'
 import { Home, settings } from '../studio/Home.tsx'
 import { resized } from '../studio/save.ts'
-import { dropMine, first, forget, loadProfile, reduce, reshape, restore, save, shelve, theirs, toDraft, toHero, toOwn, toWorld, type Answer, type Body, type Draft, type State } from '../studio/state.ts'
+import { askMe, dropMine, first, forget, loadProfile, reduce, reshape, restore, save, shelve, theirs, toDraft, toHero, toOwn, toWorld, type Answer, type Body, type Draft, type State } from '../studio/state.ts'
 import { fits, fromLine, join, rebase } from '../studio/Draw.tsx'
 import { cast, cleanLook, cleanOwn, OWN, SHAPES, surprise, type Layer, type Place } from '../src/index.ts'
 import { Rand } from '../src/core/rand.ts'
@@ -195,5 +195,14 @@ describe('memory', () => {
     const kept = shelf()
     for (const bad of ['{', 'null', '5', '{"draft":7,"loaded":true}', '{"draft":{"type":"x","panels":{}},"profile":[]}']) { kept.set('main-character', bad); expect(cleanConfig(restore().draft).panels.length, bad).toBeGreaterThan(0) }
     vi.stubGlobal('localStorage', { getItem() { throw new Error('no') }, setItem() { throw new Error('no') } }); expect(restore().loaded).toBe(false); expect(() => save(first())).not.toThrow()
+  })
+})
+
+describe('the website', () => {
+  it('has no helper, so it does not ask for one', async () => {
+    const ask = vi.fn(async () => new Response('{"helper":true,"login":"octo-dev","key":true}', { headers: { 'content-type': 'application/json' } })), at = (hostname: string) => vi.stubGlobal('location', { hostname })
+    vi.stubGlobal('fetch', ask); at('arjeeah.github.io')
+    expect(await askMe()).toEqual({ helper: false, login: '', key: false }); expect(ask).not.toHaveBeenCalled()
+    for (const here of ['localhost', '127.0.0.1', '[::1]']) { at(here); expect(await askMe(), here).toEqual({ helper: true, login: 'octo-dev', key: true }) }
   })
 })

@@ -139,10 +139,12 @@ export const save = (s: State): void => { try { localStorage.setItem(PLACE, JSON
 export const forget = (): void => { try { localStorage.removeItem(PLACE) } catch { /* nothing to do */ } }
 
 export interface Me { helper: boolean; login: string; key: boolean }
-/** Asks the helper on this computer who is signed in. A hosted studio has no helper. */
+/** Only a page on this computer can have the helper. The website does not ask for one: that would be an error in its console. */
+const HERE = ['localhost', '127.0.0.1', '[::1]']
+/** Asks the helper on this computer who is signed in. */
 export async function askMe(): Promise<Me> {
   try {
-    const res = await fetch('api/me'), me = res.ok && res.headers.get('content-type')?.includes('json') ? await res.json() : null
+    const res = HERE.includes(location.hostname) ? await fetch('api/me') : null, me = res?.ok && res.headers.get('content-type')?.includes('json') ? await res.json() : null
     if (me?.helper) return { helper: true, login: String(me.login ?? ''), key: !!me.key }
   } catch { /* no helper */ }
   return { helper: false, login: '', key: false }

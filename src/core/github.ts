@@ -89,7 +89,7 @@ async function withoutToken(login: string, ask: Ask, get: typeof fetch): Promise
     const res = await get(url, { headers, signal: wait() })
     left = Number(res.headers.get('x-ratelimit-remaining'))
     if (res.status === 404) throw new ProfileProblem('missing', `There is no GitHub user called ${login}.`)
-    if (res.status === 403 || res.status === 429) throw new ProfileProblem('limit', 'GitHub allows 60 questions an hour without a key. Try again later.')
+    if (res.status === 403 || res.status === 429) throw new ProfileProblem('limit', ask.browser ? 'GitHub answers only 60 questions an hour for one internet connection. Try again in an hour.' : 'GitHub allows 60 questions an hour without a key. Try again later.')
     if (!res.ok) throw new Error(`status ${res.status}`)
     return res.json()
   }

@@ -27,6 +27,13 @@ describe('README and guides', () => {
     const packs = [...readme.matchAll(/\/releases\/download\/(\S+)/g)].map(m => m[1])
     for (const pack of packs) expect(pack).toBe(`v${about.version}/main-character-${about.version}.tgz`)
   })
+  it('the website belongs to this project, comes first in the README, and is made from the studio', () => {
+    const [, owner, repo] = new URL(HOME).pathname.split('/'), site = `https://${owner.toLowerCase()}.github.io/${repo}/`, start = readme.slice(readme.indexOf('\n## Start\n')), robot = read('.github/workflows/site.yml')
+    expect(start.indexOf(site)).toBeGreaterThan(0); expect(start.indexOf(site)).toBeLessThan(start.indexOf('```bash')); expect(read('docs/plan.md')).toContain(site)
+    expect(robot).toContain('path: dist/studio')
+    // A tag can be moved to other code. A commit cannot.
+    for (const [, action] of robot.matchAll(/uses: (\S+)/g)) expect(action).toMatch(/@[0-9a-f]{40}$/)
+  })
   it('every picture has a description, and every character is shown', () => {
     for (const [img] of readme.matchAll(/<img[^>]*>/g)) expect(img).toMatch(/alt="[^"]{10,}"/)
     for (const t of types()) for (const h of t.heroes) { expect(readme, h.name).toContain(`docs/pictures/${t.id}-${h.id}.svg`); expect(readme).toContain(h.name) }

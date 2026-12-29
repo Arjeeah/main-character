@@ -112,6 +112,8 @@ describe('GitHub data', () => {
     await expect(fetchProfile('a b')).rejects.toMatchObject({ code: 'login' })
     await expect(fetchProfile('x', { fetch: (() => reply({}, 404)) as typeof fetch })).rejects.toMatchObject({ code: 'missing' })
     await expect(fetchProfile('x', { fetch: (() => reply({}, 403)) as typeof fetch })).rejects.toMatchObject({ code: 'limit' })
+    // The website has no place for a key, so it must not talk about one.
+    await expect(fetchProfile('x', { browser: true, fetch: (() => reply({}, 403)) as typeof fetch })).rejects.toMatchObject({ code: 'limit', message: expect.not.stringMatching(/\bkey\b/) })
     await expect(fetchProfile('x', { pauses: [], fetch: (() => Promise.reject(new Error('offline'))) as typeof fetch })).rejects.toMatchObject({ code: 'network' })
     await expect(fetchProfile('x', { token: 't', fetch: (() => reply({ data: { user: null }, errors: [{ type: 'NOT_FOUND', message: 'no' }] })) as typeof fetch })).rejects.toMatchObject({ code: 'missing' })
   })

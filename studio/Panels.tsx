@@ -83,7 +83,7 @@ function Editor({ panel, change, cfg, profile }: { panel: DraftPanel; change: Ch
         {own ? <Items items={own} most={MOST.skills} add="Add a skill" name={(x, i) => x.name || `Skill ${i + 1}`} set={(skills, tag) => change({ skills }, tag)} make={() => ({ name: '', share: 50 })}>{(x, set) => <>
           <Field label="Skill" value={x.name} max={MAX.skill} onChange={v => set({ name: v }, 'skill')} />
           <label className="slide"><span>How much <output>{x.share}%</output></span><input type="range" min={0} max={100} value={x.share} onChange={e => set({ share: Number(e.target.value) }, 'share')} /></label>
-        </>}</Items> : <p className="note">{github.length ? `${github.map(x => `${x.name} ${x.share}%`).join(', ')}.` : 'No public languages found yet. Write your own list.'}{cfg.skills && ' The daily drawing cannot see private repos, so these numbers stay until you press “Read again” in step 1.'}</p>}
+        </>}</Items> : <p className="note">{github.length ? `${github.map(x => `${x.name} ${x.share}%`).join(', ')}.` : 'No public languages found yet. Write your own list.'}{cfg.skills && ' The daily drawing cannot see private repos, so these numbers stay. To count them again, press “Read again” in step 1 of the studio on your own computer.'}</p>}
       </>
     }
     case 'gear': return <>{text('title', 'Title', words.gear)}<Tools tools={panel.tools ?? []} set={tools => change({ tools })} /></>

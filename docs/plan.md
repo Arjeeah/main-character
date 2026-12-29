@@ -1,6 +1,6 @@
 # main-character: the plan
 
-**State on 2026-12-29:** version 0.2 is public on GitHub. This page describes what is there.
+**State on 2026-12-29:** version 0.2 is public on GitHub, and the studio is online at https://arjeeah.github.io/main-character/. This page describes what is there.
 
 **Goal:** a developer picks a type, picks a main character, makes it theirs, and takes home a full GitHub profile README that redraws itself every day.
 
@@ -22,6 +22,7 @@
 - **Figure** (`src/figure`): one drawing rig for people, shared by manga (ink and screentone) and anime (color and light).
 - **Letters** (`src/letters`): open-licence fonts turned into shapes ahead of time. GitHub blocks fonts inside pictures, so text is drawn, not typed. Latin, Arabic (joined and right to left) and a small set of Japanese sound effects. Names in other scripts, like Russian or Chinese, use the font of the reader.
 - **Studio** (`studio`): React and Vite. It shows exactly the files the user will get.
+- **Website**: the same studio on GitHub Pages. `.github/workflows/site.yml` builds it and puts it online after every push to `main`. There is no server of ours: the browser asks GitHub for the public numbers. A web page cannot read the calendar and has no key, so the year is an example until the first daily drawing, and private repos are not counted.
 - **Command** (`cli`): `main-character` opens the studio on your computer, `main-character new <name>` makes the files without it, `main-character draw` draws them again. The daily workflow runs the same drawing code from the user's own repo.
 
 ## The components (panels)
@@ -69,5 +70,4 @@
 
 ## Not there yet
 
-- npm. Then the start is only `npx main-character`.
-- A website with the studio, so nobody has to start anything.
+- npm. Then the start on your own computer is only `npx main-character`.

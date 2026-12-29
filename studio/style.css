@@ -277,6 +277,7 @@ main { width: min(100% - 48px, 1280px); margin-inline: auto; padding-block: 24px
 .steps h3 { font-size: 18px; font-weight: 700; line-height: 1.35; }
 .steps li p, .home-more p { color: var(--soft); max-width: 60ch; overflow-wrap: anywhere; }
 .steps li p b { color: var(--card-ink); }
+.on-phone { display: none; }
 .home-more { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .home-more > .card { display: grid; gap: 12px; justify-items: start; padding: 22px 24px 24px; }
 .home-more h2 { font-size: calc(22px * var(--title-scale)); }
@@ -297,6 +298,9 @@ summary { min-height: 44px; padding-block: 9px; font-weight: 500; cursor: pointe
 
 .oops { display: grid; place-items: center; min-height: 100dvh; }
 .oops .card { display: grid; gap: 14px; max-width: 520px; padding: 28px; }
+/* The line in index.html. It comes after half a second, so fast connections never see it. */
+.wait { display: grid; place-content: center; min-height: 100dvh; padding: 24px; color: var(--ink-soft); text-align: center; animation: wait var(--long) .5s backwards; }
+@keyframes wait { from { opacity: 0; } }
 
 @media (max-width: 1080px) {
   /* The bar at the top stays in place, so nothing should stop behind it. */
@@ -362,5 +366,6 @@ summary { min-height: 44px; padding-block: 9px; font-weight: 500; cursor: pointe
   .colors { gap: 10px; } .dot { width: 40px; height: 40px; }
   .bar-main { gap: 10px; }
   .item { padding-top: 48px; } .item > legend { top: 13px; inset-inline-end: 144px; }
+  .on-phone { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

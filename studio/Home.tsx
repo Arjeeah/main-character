@@ -24,7 +24,8 @@ export function Home({ s, cfg, onName, onCreate }: { s: State; cfg: Config; onNa
   const take = async () => {
     setBusy(true); setBad('')
     try {
-      const code = await fetch(`draw/${cfg.type}.mjs`).then(r => { if (!r.ok || !/javascript/.test(r.headers.get('content-type') ?? '')) throw new Error('The daily program could not be loaded. Try again.'); return r.text() })
+      const code = await fetch(`draw/${cfg.type}.mjs`).then(r => (r.ok && /javascript/.test(r.headers.get('content-type') ?? '') ? r.text() : ''), () => '')
+      if (!code) throw new Error('The daily program could not be loaded. Check your connection and try again.')
       const data = zip(allFiles(cfg, s.profile, code))
       saveFile(`${file}.zip`, data, 'application/zip')
       setDone(`${file}.zip, ${num(data.length / 1024)} KB`)
@@ -37,7 +38,7 @@ export function Home({ s, cfg, onName, onCreate }: { s: State; cfg: Config; onNa
           <h1 tabIndex={-1}>Take it home</h1>
           <p className="lead">One ZIP with your README, all pictures, your settings, and the small program that draws them again every day.</p>
           {me ? <button type="button" className="go big" onClick={take} disabled={busy}><Icon name="download" />{busy ? 'Packing…' : 'Download my README'}</button> : <button type="button" className="go big" onClick={onName}>Add your GitHub name first<Icon name="next" /></button>}
-          <p className={bad ? 'note bad' : 'note'} role="status">{bad ? <><Icon name="alert" />{bad}</> : done ? <><Icon name="check" />Saved {done}.</> : me ? 'Nothing is uploaded. The file is made on this computer.' : 'The daily drawing needs to know whose year it is.'}</p>
+          <p className={bad ? 'note bad' : 'note'} role="status">{bad ? <><Icon name="alert" />{bad}</> : done ? <><Icon name="check" />Saved {done}.</> : me ? 'Nothing is uploaded. Your browser makes the file.' : 'The daily drawing needs to know whose year it is.'}</p>
           {!!me && s.profile.sample && <p className="card warn"><Icon name="alert" /><span>The year in these pictures is an example. Do step 3 below, and your real year replaces it a minute later.</span></p>}
         </div>
         {cover && <img className="home-cover" src={url(cover.wide.svg)} alt={cover.alt} width={cover.wide.w} height={cover.wide.h} />}
@@ -48,7 +49,7 @@ export function Home({ s, cfg, onName, onCreate }: { s: State; cfg: Config; onNa
         <Pick look="tabs" hidden label="How do you want to do it?" value={way} onChange={setWay} options={[{ id: 'web', name: 'In the browser' }, { id: 'terminal', name: 'In the terminal' }]} />
         {way === 'web' ? <ol>
           <li><h3>Make a repo with your own name</h3>{s.profile.home ? <><p>You already have it: <b>{me}/{me}</b>. GitHub shows its README on your profile. Go to step 2.</p><Go to={repo}>Look at the repo</Go></> : <><p>GitHub shows its README on your profile. It must be public and called <b>{me}</b>. If you already have it, go to step 2.</p><Go to={`https://github.com/new?name=${me}&visibility=public`}>Make the repo</Go></>}</li>
-          <li><h3>Put the files in</h3><p>Open the ZIP. Drag <b>README.md</b> and the <b>main-character</b> folder onto this page, then press “Commit changes”. If there is a README.md already, this one takes its place. GitHub keeps the old one in the history.</p><Go to={`${repo}/upload/${branch}`}>Open the upload page</Go></li>
+          <li><h3>Put the files in</h3><p>Open the ZIP. Drag <b>README.md</b> and the <b>main-character</b> folder onto this page, then press “Commit changes”. If there is a README.md already, this one takes its place. GitHub keeps the old one in the history.</p><p className="on-phone"><b>On a phone?</b> A folder needs a computer. Send the ZIP to yours, open the studio there, press “Open a file”, choose <b>config.json</b> from the ZIP, and go on with this step.</p><Go to={`${repo}/upload/${branch}`}>Open the upload page</Go></li>
           <li><h3>Turn on the daily drawing</h3><p>One more file starts it: <b>{WORKFLOW_PATH}</b>. Computers hide that folder, so add the file here. If the page is empty, copy the file and paste it. Then press “Commit changes”. You do this only once.</p><div className="row"><Go to={`${repo}/new/${branch}?filename=${encodeURIComponent(WORKFLOW_PATH)}&value=${encodeURIComponent(daily)}`}>Add the file</Go><Copy text={daily}>Copy the file</Copy></div></li>
           <li><h3>Look at yourself</h3><p>Your profile is ready. From now on it draws itself again every day.</p><Go to={`https://github.com/${me}`}>Open my profile</Go></li>
         </ol> : <Terminal me={me} file={file} />}

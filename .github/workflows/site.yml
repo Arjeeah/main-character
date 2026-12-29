@@ -1,0 +1,53 @@
+name: Site
+
+# The studio as a website: https://arjeeah.github.io/main-character/
+on:
+  push:
+    branches: [main]
+  # A button on the Actions page.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One after the other. A website that is on its way is never stopped in the middle.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      # No scripts of packages here. The last step builds.
+      - run: npm ci --ignore-scripts
+      # A new character is not in the list yet. check.yml adds it a minute later, and that commit does not start this workflow again.
+      - run: npm run characters
+      - run: npm run build
+      # The paths in the studio are relative, so it works in a folder and needs no settings for it.
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/studio
+
+  # Only this job may change the website, and it runs no code of ours.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

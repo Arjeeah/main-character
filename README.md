@@ -24,6 +24,10 @@ Most profiles use the same badges and the same stats card. Here you pick a world
 
 ## Start
 
+**Open the studio in your browser: [arjeeah.github.io/main-character](https://arjeeah.github.io/main-character/).** There is nothing to install. A web page cannot read your GitHub calendar, so there the year is an example until the first daily drawing.
+
+Or start it on your own computer. Then you see your real year at once, and it can count the languages of your private repos.
+
 You need [Node](https://nodejs.org) 20.19 or newer. Then one line is enough:
 
 ```bash
