@@ -1,0 +1,3 @@
+# The same line endings on every computer. The tests compare files letter by letter.
+* text=auto eol=lf
+*.jpg binary

@@ -1,0 +1,87 @@
+{
+  "name": "main-character",
+  "version": "0.2.0",
+  "description": "Turn your GitHub profile README into a comic, manga, anime or cartoon, with you as the main character.",
+  "keywords": ["github", "readme", "profile", "svg", "comic", "manga", "anime", "cartoon", "arabic"],
+  "homepage": "https://github.com/Arjeeah/main-character",
+  "bugs": "https://github.com/Arjeeah/main-character/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arjeeah/main-character.git"
+  },
+  "license": "MIT",
+  "author": "Arjeeah (https://github.com/Arjeeah)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "bin": {
+    "main-character": "dist/lib/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/lib/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "default": "./dist/lib/react.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CREDITS.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:lib && npm run build:types && npm run build:studio",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:types": "tsc -p tsconfig.types.json",
+    "build:studio": "vite build",
+    "prepare": "npm run build",
+    "start": "node dist/lib/cli.js",
+    "letters": "node tools/letters.ts",
+    "icons": "node tools/icons.ts",
+    "credits": "node tools/credits.ts",
+    "pictures": "node tools/pictures.ts",
+    "characters": "node tools/characters.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/baloo-bhaijaan-2": "^6.0.1",
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/comic-neue": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "@fontsource/grandstander": "^6.0.1",
+    "@fontsource/kalam": "^6.0.0",
+    "@fontsource/lalezar": "^6.0.1",
+    "@fontsource/rubik": "^6.0.0",
+    "@fontsource/shippori-mincho-b1": "^6.0.0",
+    "@fontsource/titan-one": "^6.0.0",
+    "@fontsource/zen-maru-gothic": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "opentype.js": "^2.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.42.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^3.2.7",
+    "wawoff2": "^2.0.1"
+  }
+}

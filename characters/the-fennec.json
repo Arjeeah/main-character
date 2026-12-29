@@ -1,0 +1,33 @@
+{
+  "name": "The Fennec",
+  "ar": "الفنك",
+  "role": "Hears every bug",
+  "line": "Shh. Something broke in production.",
+  "by": "Arjeeah",
+  "look": {
+    "who": "fox",
+    "skin": "#ecbf7c",
+    "headsize": 104,
+    "headwide": 106,
+    "face": "heart",
+    "earsize": 158,
+    "eyes": "sharp",
+    "eye": "#c2502f",
+    "eyesize": 118,
+    "lashes": "short",
+    "mouth": "smirk",
+    "hat": "goggles",
+    "hatc": "#5a4632",
+    "outfit": "coat",
+    "suit": "#b9a07a",
+    "armor": "#4a3a2c",
+    "metal": "#d9a83a",
+    "neck": "scarf",
+    "cloth": "#14a89f",
+    "arms": "hips",
+    "hands": "wraps",
+    "behind": "pack",
+    "sign": "moon",
+    "light": "right"
+  }
+}

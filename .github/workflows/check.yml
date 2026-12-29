@@ -1,0 +1,60 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# People can send anything, so this may only read. It uses no secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      # No scripts of packages here. The last step builds.
+      - run: npm ci --ignore-scripts
+      # The page with the big pictures is under "Artifacts", at the end of the run.
+      - name: Check the characters and draw them
+        run: npm run characters -- --report pictures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: pictures
+          if-no-files-found: ignore
+      - run: npm run check
+      - run: npm run build
+
+  # A new character is in. Put it into the list, the pictures and the README.
+  add:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run characters
+      - name: Save it if something changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/maker/cast.json docs/characters README.md
+          git diff --cached --quiet || { git commit -m 'Add the new characters' && git push; }

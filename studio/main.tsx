@@ -1,0 +1,18 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import '@fontsource/rubik/latin-400.css'
+import '@fontsource/rubik/latin-500.css'
+import '@fontsource/rubik/latin-700.css'
+import '@fontsource/rubik/arabic-400.css'
+import '@fontsource/rubik/arabic-700.css'
+import '@fontsource/bangers/latin-400.css'
+import '@fontsource/dela-gothic-one/latin-400.css'
+import '@fontsource/shippori-mincho-b1/latin-800.css'
+import '@fontsource/titan-one/latin-400.css'
+import '@fontsource/lalezar/arabic-400.css'
+import './style.css'
+import './create.css'
+import { App } from './App.tsx'
+import { Safe } from './Safe.tsx'
+
+createRoot(document.getElementById('app')!).render(<StrictMode><Safe><App /></Safe></StrictMode>)

@@ -1,0 +1,56 @@
+/* The studio dresses up like the world you are in. Everything else only uses these names. */
+[data-world] {
+  --out: cubic-bezier(.165, .84, .44, 1);
+  --quick: 120ms; --short: 180ms; --long: 240ms;
+  --body: Rubik, system-ui, sans-serif;
+  --mark: #ffd12e;
+}
+
+[data-world='start'] {
+  color-scheme: dark;
+  --bg: #15121d; --ink: #fff; --ink-soft: #c2bbd6; --card: #211d2e; --card-ink: #fff; --soft: #c2bbd6; --field: #2c273c; --line: #57507a; --hair: #3d3755;
+  --accent: #ffd12e; --on-accent: #17120f; --pick: #ffd12e; --ring: #7fd4ff; --bad: #ff9d8f;
+  --line-w: 1px; --r: 14px; --r-s: 10px; --shadow: none; --pop: none;
+  --title: Rubik, sans-serif; --title-weight: 700; --title-space: -.02em; --title-scale: 1;
+  --art: radial-gradient(50vmax 34vmax at 100% 0, #33265c 0, transparent 70%), radial-gradient(46vmax 30vmax at 0 100%, #3b2036 0, transparent 70%); --art-mask: none;
+}
+
+[data-world='comic'] {
+  color-scheme: light;
+  --mark: #fff; --bg: #ffd12e; --ink: #17120f; --ink-soft: #3d2f12; --card: #fffaf0; --card-ink: #17120f; --soft: #5b4f45; --field: #fff; --line: #17120f; --hair: #17120f26;
+  --accent: #cf2a20; --on-accent: #fff; --pick: #ffd12e; --ring: #1747c9; --bad: #a81c12;
+  --line-w: 3px; --r: 6px; --r-s: 4px; --shadow: 6px 6px 0 #17120f; --pop: 3px 3px 0 #17120f;
+  --title: Bangers, Lalezar, Impact, sans-serif; --title-weight: 400; --title-space: .02em; --title-scale: 1.22;
+  --art: radial-gradient(circle, #f7961e 27%, transparent 30%) 0 0 / 15px 15px; --art-mask: linear-gradient(195deg, transparent 40%, #000 105%);
+  --stage: radial-gradient(circle, #17120f22 24%, transparent 27%) 0 0 / 13px 13px, repeating-conic-gradient(from 4deg at 50% 62%, #2bb3dd 0 10deg, #6fd0ec 10deg 20deg);
+}
+
+[data-world='manga'] {
+  color-scheme: light;
+  --bg: #f4f1e9; --ink: #111012; --ink-soft: #4a474c; --card: #fff; --card-ink: #111012; --soft: #57535a; --field: #fff; --line: #111012; --hair: #11101226;
+  --accent: #111012; --on-accent: #fff; --pick: #df2a1f; --ring: #c8201a; --bad: #b51b12;
+  --line-w: 2px; --r: 0px; --r-s: 0px; --shadow: 0 0 0 4px #f4f1e9, 0 0 0 5px #111012; --pop: none;
+  --title: 'Dela Gothic One', Lalezar, sans-serif; --title-weight: 400; --title-space: -.01em; --title-scale: .92;
+  --art: radial-gradient(circle, #111012 23%, transparent 26%) 0 0 / 7px 7px; --art-mask: radial-gradient(90vmax 60vmax at 100% 0, #0007, transparent 60%);
+  --stage: radial-gradient(closest-side, #fff 52%, #fff0 100%), repeating-conic-gradient(from 1deg at 50% 46%, #111012 0 .7deg, #fff .7deg 2.1deg, #111012 2.1deg 2.4deg, #fff 2.4deg 4.6deg);
+}
+
+[data-world='anime'] {
+  color-scheme: dark;
+  --bg: #26306e; --ink: #fff; --ink-soft: #e4dcff; --card: #1d1838; --card-ink: #fff; --soft: #c9c1ea; --field: #2b2450; --line: #7d70b8; --hair: #ffffff24;
+  --accent: #ffb07f; --on-accent: #1a1433; --pick: #ffd873; --ring: #8fe0ff; --bad: #ffa99c;
+  --line-w: 1px; --r: 16px; --r-s: 10px; --shadow: 0 18px 50px -18px #0b0824; --pop: none;
+  --title: 'Shippori Mincho B1', Lalezar, serif; --title-weight: 800; --title-space: 0; --title-scale: 1;
+  --art: radial-gradient(70vmax 34vmax at 82% 112%, #ffd48c, #ee8a70 38%, transparent 72%), linear-gradient(#1f2a63, #51408c 60%, #9a5c92); --art-mask: none;
+  --stage: radial-gradient(circle clamp(38px, 5.4vw, 76px) at 74% 58%, #fff3c9 98%, transparent), radial-gradient(60% 46% at 74% 60%, #ffd48ccc, transparent), radial-gradient(80% 26% at 20% 104%, #33294f 98%, transparent), radial-gradient(80% 30% at 95% 106%, #4a3a68 98%, transparent), linear-gradient(#3d57b0, #ee8a70 62%, #ffd48c);
+}
+
+[data-world='cartoon'] {
+  color-scheme: light;
+  --bg: #8fdcfc; --ink: #221c4a; --ink-soft: #3a3368; --card: #fffdf6; --card-ink: #221c4a; --soft: #57507a; --field: #fff; --line: #221c4a; --hair: #221c4a22;
+  --accent: #cf2f66; --on-accent: #fff; --pick: #ffd93b; --ring: #3a34c9; --bad: #a81c4a;
+  --line-w: 3px; --r: 26px; --r-s: 16px; --shadow: 0 7px 0 #221c4a; --pop: 0 4px 0 #221c4a;
+  --title: 'Titan One', Lalezar, sans-serif; --title-weight: 400; --title-space: 0; --title-scale: .96;
+  --art: radial-gradient(64vmax 15vmax at 12% 103%, #84d678 98%, transparent 99%), radial-gradient(70vmax 19vmax at 92% 105%, #55c06a 98%, transparent 99%), linear-gradient(#6fd0fb, #d9f6ff); --art-mask: none;
+  --stage: radial-gradient(circle clamp(30px, 4.6vw, 62px) at 82% 16%, #ffd93b 98%, transparent), radial-gradient(70% 24% at 18% 102%, #84d678 98%, transparent 99%), radial-gradient(80% 30% at 88% 106%, #55c06a 98%, transparent 99%), linear-gradient(#5fcdfb, #d6f5ff);
+}

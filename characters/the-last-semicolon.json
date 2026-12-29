@@ -1,0 +1,64 @@
+{
+  "name": "The Last Semicolon",
+  "ar": "الفاصلة الأخيرة",
+  "role": "Ends every line",
+  "line": "You forgot me again.",
+  "by": "Arjeeah",
+  "look": {
+    "skin": "#e3ad82",
+    "face": "long",
+    "jaw": 4,
+    "marks": "scar",
+    "eyes": "sharp",
+    "eye": "#c2502f",
+    "brows": "thick",
+    "browtilt": 6,
+    "mouth": "flat",
+    "beard": "stubble",
+    "hair": "tail",
+    "back": "tail",
+    "hairc": "#17171d",
+    "tips": "#17171d",
+    "hat": "straw",
+    "hatc": "#d9b36a",
+    "outfit": "robe",
+    "suit": "#22242c",
+    "armor": "#8f2a22",
+    "metal": "#d3d8e2",
+    "hands": "wraps",
+    "hold": "sword",
+    "behind": "swords",
+    "sign": "sun",
+    "glow": "#ff5a3c",
+    "effect": "petals",
+    "light": "right",
+    "lightb": "#ff5a3c"
+  },
+  "layers": [
+    {
+      "name": "Semicolon",
+      "shapes": [
+        {
+          "d": "M-12 -34C-12 -26.3 -5.7 -20 2 -20C9.7 -20 16 -26.3 16 -34C16 -41.7 9.7 -48 2 -48C-5.7 -48 -12 -41.7 -12 -34z",
+          "color": "cloth",
+          "style": "flat",
+          "line": 0.6
+        },
+        {
+          "d": "M-14 14C-14 4 18 2 18 18C18 34 6 46 -14 52C-4 42 -2 34 0 30C-8 30 -14 24 -14 14z",
+          "color": "cloth",
+          "style": "flat",
+          "line": 0.6
+        }
+      ],
+      "on": "head",
+      "both": false,
+      "move": "still",
+      "x": 0,
+      "y": -138,
+      "size": 58,
+      "turn": 0,
+      "grow": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Sudo Cat",
+  "ar": "القط سودو",
+  "role": "Does what it wants",
+  "line": "Permission granted. To me.",
+  "by": "Arjeeah",
+  "look": {
+    "who": "cat",
+    "skin": "#f3a34a",
+    "headsize": 104,
+    "headwide": 112,
+    "eyes": "cat",
+    "eye": "#4faa54",
+    "eyesize": 128,
+    "eyey": -4,
+    "brows": "flat",
+    "mouth": "smirk",
+    "mouthw": 118,
+    "hat": "crown",
+    "hatc": "#d9a83a",
+    "outfit": "suit",
+    "suit": "#22242c",
+    "armor": "#e9e4d6",
+    "metal": "#d9a83a",
+    "neck": "medal",
+    "cloth": "#8a4fd0",
+    "arms": "crossed",
+    "behind": "cape"
+  }
+}

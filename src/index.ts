@@ -1,0 +1,18 @@
+/** The library: pick a type and a character, get finished pictures. */
+import './types/index.ts'
+
+export { cleanConfig, cleanLogin, cleanUrl, defaultPanels, KINDS, MAX, MOST, SCORES } from './core/config.ts'
+export { CARD, drawHero, drawPanel, FOLDER, HOME, PHONE, WIDE, type Picture } from './core/draw.ts'
+export { allFiles, configText, drawAll, pictureFiles } from './core/files.ts'
+export { fetchProfile, ProfileProblem, type Ask, type ProblemCode } from './core/github.ts'
+export { getType, heroOf, num, OWN, pageColors, scoreOf, scoresOf, types } from './core/model.ts'
+export type { Config, Hero, Lang, Link, Mood, Motion, Option, Paint, Palette, Panel, PanelKind, Project, ScoreId, TypeDef, TypeId, Words } from './core/model.ts'
+export { cleanProfile, digest, sampleProfile, type Day, type Profile, type Repo, type Skill, type Stats } from './core/profile.ts'
+export { newReadme, readmePart, updateReadme } from './core/readme.ts'
+export { workflow, WORKFLOW_PATH } from './core/workflow.ts'
+export { zip, type OutFile } from './core/zip.ts'
+export { ICONS } from './types/shared/icons.ts'
+export { cast } from './maker/cast.ts'
+export { characterFile, cleanCharacter, cleanLook, cleanOwn, NEW_NAME, OWN_MAX, slug, surprise, surpriseGroup, type Character, type Own } from './maker/character.ts'
+export { LAYERS, MOVES, PLACES, ROLES, SHAPES, STYLES, type Layer, type Move, type Place, type Shape, type Style } from './maker/layers.ts'
+export { BLANK, GROUPS, OWN_OPTIONS, type Group } from './maker/look.ts'

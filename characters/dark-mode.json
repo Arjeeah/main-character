@@ -1,0 +1,27 @@
+{
+  "name": "Dark Mode",
+  "ar": "الوضع الليلي",
+  "role": "Hunts bugs at night",
+  "line": "Light attracts bugs.",
+  "by": "Arjeeah",
+  "look": {
+    "who": "shadow",
+    "eyes": "blaze",
+    "mask": "wrap",
+    "hat": "hood",
+    "hatc": "#23252e",
+    "outfit": "hero",
+    "suit": "#191a20",
+    "armor": "#434754",
+    "neck": "flow",
+    "cloth": "#cf2230",
+    "badge": "light",
+    "arms": "crossed",
+    "hands": "gauntlets",
+    "behind": "year",
+    "sign": "braces",
+    "glow": "#ffb52e",
+    "light": "both",
+    "lighta": "#ff4a3d"
+  }
+}
