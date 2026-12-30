@@ -36,7 +36,7 @@ export class Rig extends Kit {
     super(c.sheet, f, [on === 'left' || on === 'both' ? lamp(look.lighta) : '', on === 'right' || on === 'both' ? lamp(look.lightb) : ''], Number(look.line) / 100)
     this.c = c; this.look = look; this.own = c.cfg.own?.layers ?? []; this.covered = COVERS.has(look.hat); this.cover = BRIMS[look.hat]; this.dark = look.who === 'shadow'
     const t = f.tone
-    this.t = { skin: t(look.skin, 'skin'), hair: t(look.hairc, 'hair'), tips: t(look.tips, 'hair'), hat: t(look.hatc, 'cloth'), suit: t(look.suit, 'cloth'), armor: t(look.armor, 'cloth'), metal: t(look.metal, 'metal'), cloth: t(look.cloth, 'cloth'), glow: t(look.glow, 'light'), white: t('#f7f4ec', 'cloth'), pal: t(look.friendc, 'cloth'), eye: [c.cfg.type === 'manga' ? f.ink : look.eye] }
+    this.t = { skin: t(look.skin, 'skin'), hair: t(look.hairc, 'hair'), tips: t(look.tips, 'hair'), hat: t(look.hatc, 'cloth'), suit: t(look.suit, 'cloth'), armor: t(look.armor, 'cloth'), metal: t(look.metal, 'metal'), cloth: t(look.cloth, 'cloth'), glow: t(look.glow, 'light'), white: t('#f7f4ec', 'cloth'), pal: t(look.friendc, 'cloth'), eye: [c.cfg.type === 'manga' || c.cfg.type === 'sketch' ? f.ink : look.eye] }
   }
   num(id: string): number { const v = Number(this.look[id]); return Number.isFinite(v) ? v : Number(BLANK[id]) || 0 }
   tone(hex: string, role: Parameters<Finish['tone']>[1]): Tone { return this.f.tone(hex, role) }
@@ -45,10 +45,11 @@ export class Rig extends Kit {
 /** Where a character sits in its box of 400 by 440. In the cartoon world people have big heads and short legs. */
 interface Seat { x: number; y: number; scale: number; head: [number, number]; body?: [number, number, number]; legs?: number }
 /** The line of the eyes in every world, and the ground the cartoon people stand on. The panels are drawn for these numbers. */
-const EYES: Record<TypeId, number> = { comic: 148, manga: 202, anime: 202, cartoon: 155 }, GROUND = 418
+const EYES: Record<TypeId, number> = { comic: 148, manga: 202, anime: 202, cartoon: 155, sketch: 202 }, GROUND = 418
 const SEATS: Record<TypeId, Seat> = {
   comic: { x: 200, y: 154, scale: 0.92, head: [-6.6, 0.82] }, manga: { x: 200, y: 208, scale: 0.92, head: [-6.6, 0.86] }, anime: { x: 200, y: 208, scale: 0.92, head: [-6.6, 0.86] },
   cartoon: { x: 200, y: 164, scale: 0.88, head: [-10, 0.98], body: [48, 0.62, 0.52], legs: 306 },
+  sketch: { x: 200, y: 208, scale: 0.92, head: [-6.6, 0.86] },
 }
 
 /** How far the parts on top of a head reach above the eyes, measured. A plain head ends at 126. */

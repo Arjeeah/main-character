@@ -15,7 +15,7 @@ const save = (name: string, svg: string) => { fs.writeFileSync(path.join(OUT, `$
 const dark = cast().find(x => x.id === 'dark-mode')!, rain = cleanConfig({ type: 'comic', hero: OWN, own: dark, look: dark.look, palette: 'noir', emblem: '{M}', panels: [{ kind: 'cover', scene: 'rain' }] }, profile)
 save('rain', drawPanel(rain, rain.panels[0], profile)[0].wide.svg)
 
-const COVERS: Record<string, string> = { comic: 'cache', manga: 'rival', anime: 'mage', cartoon: 'glitch' }
+const COVERS: Record<string, string> = { comic: 'cache', manga: 'rival', anime: 'mage', cartoon: 'glitch', sketch: 'inspector' }
 for (const t of types()) {
   const cfg = cleanConfig({ type: t.id, hero: COVERS[t.id], tagline: t.name, panels: [{ kind: 'cover' }] }, profile)
   save(t.id, drawPanel(cfg, cfg.panels[0], profile)[0].wide.svg)

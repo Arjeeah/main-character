@@ -54,3 +54,13 @@
   --art: radial-gradient(64vmax 15vmax at 12% 103%, #84d678 98%, transparent 99%), radial-gradient(70vmax 19vmax at 92% 105%, #55c06a 98%, transparent 99%), linear-gradient(#6fd0fb, #d9f6ff); --art-mask: none;
   --stage: radial-gradient(circle clamp(30px, 4.6vw, 62px) at 82% 16%, #ffd93b 98%, transparent), radial-gradient(70% 24% at 18% 102%, #84d678 98%, transparent 99%), radial-gradient(80% 30% at 88% 106%, #55c06a 98%, transparent 99%), linear-gradient(#5fcdfb, #d6f5ff);
 }
+
+[data-world='sketch'] {
+  color-scheme: light;
+  --bg: #fff; --ink: #111012; --ink-soft: #4a474c; --card: #fff; --card-ink: #111012; --soft: #57535a; --field: #fff; --line: #111012; --hair: #11101226;
+  --accent: #111012; --on-accent: #fff; --pick: #d9d6cf; --ring: #111012; --bad: #b51b12;
+  --line-w: 1.5px; --r: 0px; --r-s: 0px; --shadow: 4px 4px 0 #111012; --pop: none;
+  --title: 'Dela Gothic One', Lalezar, sans-serif; --title-weight: 400; --title-space: -.01em; --title-scale: .92;
+  --art: repeating-linear-gradient(118deg, #111012 0 1px, transparent 1px 8px); --art-mask: linear-gradient(200deg, #0005, transparent 55%);
+  --stage: radial-gradient(closest-side, #fff 56%, #fff0 100%), repeating-linear-gradient(112deg, #111012 0 1px, #fff 1px 6px);
+}

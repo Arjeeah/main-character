@@ -4,19 +4,20 @@
 
 # main-character
 
-**Your GitHub README as a comic, a manga, an anime or a cartoon. You are the main character.**
+**Your GitHub README as a comic, a manga, an anime, a cartoon or a pen sketch. You are the main character.**
 
 <p align="center">
   <img src="docs/pictures/comic.svg" width="49%" alt="Main Character as a comic cover: a hero with a mask and a raised fist, on a yellow page with dots.">
   <img src="docs/pictures/manga.svg" width="49%" alt="Main Character as a manga page: a rival with spiky hair and a red scarf in front of a red sun.">
   <img src="docs/pictures/anime.svg" width="49%" alt="Main Character as an anime scene: a mage with purple hair under an evening sky, petals in the air.">
   <img src="docs/pictures/cartoon.svg" width="49%" alt="Main Character as a cartoon: a friendly green bug on a flower field under a smiling sun.">
+  <img src="docs/pictures/sketch.svg" width="49%" alt="Main Character as a pen sketch: an inspector with black hair and a white scarf, drawn in rough pen strokes, and a big ship in the rain at night.">
 </p>
 
 Most profiles use the same badges and the same stats card. Here you pick a world, pick a character, change everything you see, and take home a full README. It draws itself again every day with your real numbers.
 
-- **24 original characters in 4 worlds.** Change hair, hijab, glasses, beard, hat, clothes, pose and colors.
-- **Or create your own from zero.** Face, hair, clothes, magic, light, and your own drawings on top. It works in all four worlds.
+- **30 original characters in 5 worlds.** Change hair, hijab, glasses, beard, hat, clothes, pose and colors.
+- **Or create your own from zero.** Face, hair, clothes, magic, light, and your own drawings on top. It works in all five worlds.
 - **No account and no server.** The pictures and the small program that draws them live in your own repo.
 - **English and Arabic.** Arabic letters are joined and run from right to left.
 - **Made for phones too.** GitHub shrinks wide pictures until nobody can read them, so every wide panel has a phone version.
@@ -42,7 +43,7 @@ Your browser opens the studio:
   <img src="docs/pictures/studio.jpg" width="100%" alt="The studio, step 3. On the left: looks, words, panels and page colors. On the right: the README as it looks on GitHub.">
 </p>
 
-1. **World.** Type your GitHub name. The four covers are drawn with your name and your year.
+1. **World.** Type your GitHub name. The five covers are drawn with your name and your year.
 2. **Character.** Pick the one that is you, or create your own from zero.
 3. **Make it yours.** Colors, face, clothes, words, panels and their order. You see your README while you change it, on a computer and on a phone, on a light and on a dark page. Undo always works.
 4. **Take it home.** One ZIP with everything, and the steps to put it on GitHub.
@@ -102,6 +103,17 @@ main-character new your-github-name --type comic --character my-character.json
   <img src="docs/pictures/cartoon-glitch.svg" width="15%" alt="Glitch: a green and purple bug">
 </p>
 
+### Sketch
+
+<p>
+  <img src="docs/pictures/sketch-inspector.svg" width="15%" alt="The Inspector: black hair, wide eyes, a scar on the brow and a white scarf">
+  <img src="docs/pictures/sketch-navigator.svg" width="15%" alt="The Navigator: white hair, dark eyes and a black scarf">
+  <img src="docs/pictures/sketch-stowaway.svg" width="15%" alt="The Stowaway: black hair, a black scarf and a white coat">
+  <img src="docs/pictures/sketch-captain.svg" width="15%" alt="The Captain: white hair, a scar on the brow and a white coat">
+  <img src="docs/pictures/sketch-lookout.svg" width="15%" alt="The Lookout: black hair, wide eyes and a white coat">
+  <img src="docs/pictures/sketch-engineer.svg" width="15%" alt="The Engineer: white hair, dark eyes and a scar on the brow">
+</p>
+
 ## Create your own character
 
 <p align="center">
@@ -119,7 +131,7 @@ In step 2, choose **Create your own**. Start from zero, from a surprise, or from
 | Draw | Your own drawings: ready shapes, your hand, point by point, or an SVG from Figma. They move with the character |
 | Story | A name, an Arabic name, what it does and what it says |
 
-Every change shows at once, in all four worlds. Your character is one small file that you can keep, open again, and give to a friend.
+Every change shows at once, in all five worlds. Your character is one small file that you can keep, open again, and give to a friend.
 
 ## Send us your character
 
@@ -128,7 +140,7 @@ Is your character awesome? Open a pull request with it. We look at every one. If
 1. In the studio, open the **Share** page of your character and choose **Open the pull request**.
 2. GitHub opens with your file. Choose **Propose changes**, then **Create pull request**.
 
-That is all. You need no tools on your computer. A robot checks the file and draws your character in all four worlds, then a person looks at it. The rules are short: you made it yourself, it is not from a film, a game or a comic, and everybody may use it.
+That is all. You need no tools on your computer. A robot checks the file and draws your character in all five worlds, then a person looks at it. The rules are short: you made it yourself, it is not from a film, a game or a comic, and everybody may use it.
 
 These are in the library now:
 
@@ -169,13 +181,14 @@ A README is a list of panels. Add, remove, repeat and move them as you like. Eve
   <img src="docs/pictures/panel-score.svg" width="49%" alt="The score as a comic: POW, ZOOM and BOOM with three numbers.">
 </p>
 
-The same project card in the four worlds:
+The same project card in the five worlds:
 
 <p align="center">
-  <img src="docs/pictures/card-comic.svg" width="24%" alt="A project card as a comic mission.">
-  <img src="docs/pictures/card-manga.svg" width="24%" alt="A project card as a manga chapter.">
-  <img src="docs/pictures/card-anime.svg" width="24%" alt="A project card as an anime episode.">
-  <img src="docs/pictures/card-cartoon.svg" width="24%" alt="A project card as an old cartoon TV.">
+  <img src="docs/pictures/card-comic.svg" width="19%" alt="A project card as a comic mission.">
+  <img src="docs/pictures/card-manga.svg" width="19%" alt="A project card as a manga chapter.">
+  <img src="docs/pictures/card-anime.svg" width="19%" alt="A project card as an anime episode.">
+  <img src="docs/pictures/card-cartoon.svg" width="19%" alt="A project card as an old cartoon TV.">
+  <img src="docs/pictures/card-sketch.svg" width="19%" alt="A project card as a page of a pen sketch, with an ink seal.">
 </p>
 
 ## How it stays fresh

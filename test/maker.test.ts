@@ -64,7 +64,7 @@ describe('parts', () => {
 
 describe('where a character stands', () => {
   it('its eyes are where every panel expects them', () => {
-    for (const type of WORLDS) expect(apply(placeOf({ type, look: BLANK }, 'skin'), 0, 0)[1]).toBeCloseTo({ comic: 148, manga: 202, anime: 202, cartoon: 155 }[type], 0)
+    for (const type of WORLDS) expect(apply(placeOf({ type, look: BLANK }, 'skin'), 0, 0)[1]).toBeCloseTo({ comic: 148, manga: 202, anime: 202, cartoon: 155, sketch: 202 }[type], 0)
   })
   it('nothing on the head is cut', () => {
     const top = (cfg: Config, high: number) => apply(placeOf(cfg, 'head'), 0, -high)[1] + sink(cfg)

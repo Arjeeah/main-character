@@ -5,7 +5,7 @@ import type { Profile, Skill, Stats } from './profile.ts'
 import type { Rand } from './rand.ts'
 import type { Own } from '../maker/character.ts'
 
-export type TypeId = 'comic' | 'manga' | 'anime' | 'cartoon'
+export type TypeId = 'comic' | 'manga' | 'anime' | 'cartoon' | 'sketch'
 export type Lang = 'en' | 'ar'
 export type { Motion }
 

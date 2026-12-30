@@ -58,7 +58,7 @@
 
 **Goal:** anyone can make a character from zero and change every part of it. If it is awesome, they open a pull request, and we may add it to the library.
 
-1. **The maker** (`src/maker`): one new drawing rig for own characters, used in all four worlds. A part only says its shape and its color. The world decides about ink, shadows and light, so one character works as comic, manga, anime and cartoon.
+1. **The maker** (`src/maker`): one new drawing rig for own characters, used in every world. A part only says its shape and its color. The world decides about ink, shadows and light, so one character works as comic, manga, anime and cartoon.
    - Parts: who it is (human, robot, animals and more, or nobody), face, eyes, brows, nose, mouth, ears, hair front and back, beard, marks, glasses, mask, hat, neck, clothes, pattern, arms, things to hold, badge, cape or wings, sign behind the head, friend, effects.
    - Numbers: sliders for head, jaw, eyes, brows, nose, mouth, ears, hair, body, tilt, outline and light.
    - Colors: any color for skin, hair, hair ends, eyes, head cover, clothes, armor, cloth, light and edge light.
