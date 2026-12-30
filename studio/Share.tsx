@@ -32,7 +32,7 @@ export function Share({ cfg, login, typed, profile, change, onStory, say }: { cf
           <li>{page.filled ? 'Your file is already in the page. Is the page empty? Paste: we copied the file for you.' : 'Your character is too big for the address, so we copied it for you. Paste it into the big field.'} The file is called <b>{placeFor(id)}</b>.</li>
           <li>Press <b>Commit changes</b>, then <b>Propose changes</b>, then <b>Create pull request</b>.</li>
         </ol>
-        <p className="note">A robot checks the file and draws your character in all four worlds. Then a person looks at it. The library lives at <a href={HOME} target="_blank" rel="noreferrer">{HOME.replace('https://', '')}</a>.</p>
+        <p className="note">A robot checks the file and draws your character in all five worlds. Then a person looks at it. The library lives at <a href={HOME} target="_blank" rel="noreferrer">{HOME.replace('https://', '')}</a>.</p>
       </section>
     </div>
   )

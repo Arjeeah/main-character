@@ -76,7 +76,7 @@ export function Draw({ cfg, chosen, onChoose, tool, onTool, change, say, add, dr
   const pen = (t: Tool, icon: 'pen' | 'dots', name: string): ReactNode => <button type="button" className="plain" aria-pressed={tool === t || (t === 'soft' && tool === 'sharp')} disabled={full} onClick={() => { setShelf(false); onTool(tool === t ? 'move' : t) }}><Icon name={icon} />{name}</button>
   return (
     <div className="tools">
-      <p className="note">Draw anything: horns, wings, a tattoo, a logo. Your drawings move with the character, and they work in all four worlds.</p>
+      <p className="note">Draw anything: horns, wings, a tattoo, a logo. Your drawings move with the character, and they work in all five worlds.</p>
       <div className="ways">
         <button type="button" className="plain" aria-expanded={shelf} disabled={full} onClick={() => { onTool('move'); setShelf(!shelf) }}><Icon name="shapes" />Ready shapes</button>
         {pen('hand', 'pen', 'Draw by hand')}

@@ -8,12 +8,12 @@ const paint = (hex: string, dark: string, lite = tint(hex, 0.3)): Tone => ({ bas
 
 export function finish(c: Ctx): Finish {
   const { sheet } = c, { type, look } = c.cfg
-  if (type === 'manga') {
-    // One color on the page: the cloth, and everything that glows. The rest is black, dots and paper.
-    const ink = c.c.ink ?? INK, paper = c.c.paper ?? PAPER, dots = (step: number, r: number) => grey(sheet, step, r, ink, paper), spot = look.cloth
+  if (type === 'manga' || type === 'sketch') {
+    // Manga has one color on the page: the cloth, and everything that glows. The rest is black, dots and paper. Sketch has no color at all.
+    const ink = c.c.ink ?? INK, paper = c.c.paper ?? PAPER, dots = (step: number, r: number) => grey(sheet, step, r, ink, paper), spot = type === 'sketch' ? '' : look.cloth
     const tone = (hex: string, role: Role): Tone => {
-      if (role === 'light' || hex === spot) return { base: spot, dark: shade(spot, 0.34), lite: role === 'light' ? '#ffffff' : tint(spot, 0.3) }
-      const v = luminance(hex)
+      if (spot && (role === 'light' || hex === spot)) return { base: spot, dark: shade(spot, 0.34), lite: role === 'light' ? '#ffffff' : tint(spot, 0.3) }
+      const v = role === 'light' ? 1 : luminance(hex)
       if (role === 'skin') return v > 0.42 ? { base: paper, dark: dots(5, 1.1), lite: paper } : v > 0.16 ? { base: dots(5, 0.85), dark: dots(5, 1.5), lite: paper } : { base: dots(4, 1.05), dark: dots(4, 1.5), lite: paper }
       if (v < 0.075) return { base: ink, dark: mix(ink, '#ffffff', 0.12), lite: mix(ink, '#ffffff', 0.3), line: paper }
       return v < 0.26 ? { base: dots(5, 1.7), dark: ink, lite: dots(5, 0.9) } : v < 0.56 ? { base: dots(5, 1.05), dark: dots(5, 1.8), lite: paper } : { base: paper, dark: dots(5, 1.1), lite: paper }

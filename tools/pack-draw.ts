@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-export const TYPE_IDS = ['comic', 'manga', 'anime', 'cartoon'] as const
+export const TYPE_IDS = ['comic', 'manga', 'anime', 'cartoon', 'sketch'] as const
 
 /** The letters and logos inside have owners. Their names and licences travel with every copy. */
 export const credits = (): string => fs.readFileSync(path.join(ROOT, 'CREDITS.md'), 'utf8')

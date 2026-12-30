@@ -23,7 +23,7 @@ export function Start({ s, cfg, onStart, onFile, onBack }: { s: State; cfg: Conf
   return (
     <main className="begin">
       <h1 tabIndex={-1}>Create your own character</h1>
-      <p className="lead">You decide everything: who it is, the face, the hair, the clothes, the light. You can even draw on it. It works in all four worlds.</p>
+      <p className="lead">You decide everything: who it is, the face, the hair, the clothes, the light. You can even draw on it. It works in all five worlds.</p>
       {full && <p className="card warn"><Icon name="alert" /><span>You have {SHELF} characters. That is the most. Delete one of them first.</span></p>}
       <div className="doors">
         <section className="card door"><img src={see(zero)} width={200} height={200} alt="" /><h2>From zero</h2><p>A plain person who waits for your ideas.</p><button type="button" className="go" disabled={full} onClick={() => onStart(zero)}>Start<Icon name="next" /></button></section>
@@ -43,7 +43,7 @@ const NEAR = new Set(['who', 'face', 'eyes', 'mouth', 'hair', 'hat'])
 function Worlds({ s, value, onChange }: { s: State; value: TypeId; onChange: (t: TypeId) => void }) {
   const draft = useCalm(s.draft, 260)
   const list = useMemo(() => types().map(t => ({ id: t.id, name: t.name, picture: <img className="close" src={closeUp(cleanConfig(toWorld(draft, t.id), s.profile), s.profile, 'whole')} width={200} height={200} alt="" /> })), [draft, s.profile])
-  return <div className="four"><Pick<TypeId> look="thumbs" label="In every world" value={value} onChange={onChange} options={list} /></div>
+  return <div className="every"><Pick<TypeId> look="thumbs" label="In every world" value={value} onChange={onChange} options={list} /></div>
 }
 
 function Story({ s, change }: { s: State; change: Change }) {

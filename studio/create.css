@@ -37,12 +37,12 @@
 .paper { flex: 1; height: auto; min-height: 0; container-type: size; display: grid; place-items: end center; }
 .figure { position: relative; width: min(100cqw, 90.9cqh); aspect-ratio: 400 / 440; transform-origin: 0 0; transition: transform var(--long) var(--out); }
 .stage.paper .figure img { position: absolute; inset: 0 auto auto -40%; width: 180%; height: 100%; translate: none; animation: none; }
-.four { flex: none; }
-.four .pick { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 560px; margin-inline: auto; }
-.four .pick > legend { padding: 0; margin: 0 auto 6px; font-size: 14px; color: var(--ink); }
-.four .face { background: var(--card); color: var(--card-ink); border-color: var(--line); }
-.four .close { aspect-ratio: 1.5; object-fit: cover; object-position: 50% 24%; }
-.four .text { padding: 4px; }
+.every { flex: none; }
+.every .pick { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; max-width: 700px; margin-inline: auto; }
+.every .pick > legend { padding: 0; margin: 0 auto 6px; font-size: 14px; color: var(--ink); }
+.every .face { background: var(--card); color: var(--card-ink); border-color: var(--line); }
+.every .close { aspect-ratio: 1.5; object-fit: cover; object-position: 50% 24%; }
+.every .text { padding: 4px; }
 .hint { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; width: fit-content; max-width: calc(100% - 28px); margin-inline: auto; padding: 6px 8px 6px 16px; font-size: 15px; line-height: 1.35; box-shadow: none; pointer-events: none; }
 .hint button { pointer-events: auto; }
 
@@ -127,12 +127,12 @@
   /* More room for your finger, and nothing over the paper. */
   .create[data-drawing] .view { height: 68dvh; }
   .create[data-drawing] .stage { padding-top: 78px; }
-  .create[data-drawing] .view-bar, .create[data-drawing] .four { display: none; }
+  .create[data-drawing] .view-bar, .create[data-drawing] .every { display: none; }
   .ways .plain { font-size: 15px; line-height: 1.25; }
-  .four { position: absolute; inset: 64px 8px auto auto; z-index: 2; }
-  .four .pick { grid-template-columns: 46px; gap: 6px; }
-  .four .pick > legend, .four .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .four .close { aspect-ratio: 1; }
+  .every { position: absolute; inset: 64px 8px auto auto; z-index: 2; }
+  .every .pick { grid-auto-flow: row; grid-template-columns: 46px; gap: 6px; }
+  .every .pick > legend, .every .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .every .close { aspect-ratio: 1; }
   .create .flip .go { flex: 1; max-width: 340px; min-height: 52px; }
   .create[class] .view, .create[class] .bench { display: flex; }
 }

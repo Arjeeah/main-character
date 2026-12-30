@@ -13,7 +13,7 @@ One character is one file in `characters/`, for example `characters/dark-mode.js
 
 What happens then:
 
-- A robot checks the file: only parts that exist, words that fit, not too heavy, and not the same as another one. It draws the character in all four worlds. If something is wrong, it tells you what to change.
+- A robot checks the file: only parts that exist, words that fit, not too heavy, and not the same as another one. It draws the character in all five worlds. If something is wrong, it tells you what to change.
 - A person looks at it. We love characters with an idea: who is it, and why does it make a developer smile?
 - When we add it, it shows up in the studio and in the README, with your name.
 
@@ -60,7 +60,7 @@ If it needs a new hat, add it to the option list and draw it where the other hat
 
 ## A new part for the character maker
 
-A new hat, a new pair of wings, a new animal: add its name to the list in the file of that part, for example `HAT_LIST` in `src/maker/hats.ts`, and draw it next to the others. One drawing works in all four worlds, because the world decides about ink, shadows and light. The studio finds the new part by itself, and the tests draw it everywhere.
+A new hat, a new pair of wings, a new animal: add its name to the list in the file of that part, for example `HAT_LIST` in `src/maker/hats.ts`, and draw it next to the others. One drawing works in all five worlds, because the world decides about ink, shadows and light. The studio finds the new part by itself, and the tests draw it everywhere.
 
 Old character files must keep working: do not rename or remove a part.
 
